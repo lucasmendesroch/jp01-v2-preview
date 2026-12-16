@@ -123,8 +123,13 @@
     .g7{grid-column:10/13;grid-row:span 3}
     .gal-note{margin-top:1rem;font-family:'Share Tech Mono',monospace;font-size:.78rem;color:var(--dim);letter-spacing:.1em}
 
+    section[id]{scroll-margin-top:92px}
+
     /* linha do tempo */
-    .timeline{display:flex;gap:1.1rem;overflow-x:auto;padding:.4rem .2rem 1.2rem;scroll-snap-type:x mandatory}
+    .timeline{display:flex;gap:1.1rem;overflow-x:auto;padding:.4rem .2rem 1.2rem;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--amber) transparent}
+    .timeline::-webkit-scrollbar{height:6px}
+    .timeline::-webkit-scrollbar-track{background:transparent}
+    .timeline::-webkit-scrollbar-thumb{background:var(--amber);border-radius:3px}
     .t-card{min-width:250px;max-width:250px;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--amber);border-radius:10px;padding:1.3rem}
     .t-card.hot{border-top-color:var(--red)}
     .t-year{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;color:var(--amber2);line-height:1}
@@ -430,16 +435,21 @@ Pronto…
       badge.className = 'badge';
       fig.append(img, badge);
       mosaic.appendChild(fig);
-      quadros.push({ fig, img, badge, baralho: embaralha(ACERVO), pos: i % ACERVO.length });
+      quadros.push({ fig, img, badge, baralho: embaralha(ACERVO), pos: (i * 5) % ACERVO.length, atual: null });
     }
     function mostra(q) {
       const foto = q.baralho[q.pos];
+      q.atual = foto.src;
       q.img.src = foto.src;
       q.img.alt = foto.alt;
       q.img.width = foto.w; q.img.height = foto.h;
       q.badge.textContent = foto.badge;
     }
-    quadros.forEach(mostra);
+    quadros.forEach(q => {
+      const emUso = new Set(quadros.filter(o => o !== q).map(o => o.atual));
+      while (emUso.has(q.baralho[q.pos].src)) q.pos = (q.pos + 1) % q.baralho.length;
+      mostra(q);
+    });
     if (!reduzMovimento) {
       let rodando = false;
       const timers = [];
@@ -450,7 +460,9 @@ Pronto…
             if (!q.fig.matches(':hover')) {
               q.img.classList.add('fading');
               setTimeout(() => {
-                q.pos = (q.pos + 1) % q.baralho.length;
+                const emUso = new Set(quadros.filter(o => o !== q).map(o => o.atual));
+                do { q.pos = (q.pos + 1) % q.baralho.length; }
+                while (emUso.has(q.baralho[q.pos].src));
                 const prox = new Image();
                 prox.onload = () => { mostra(q); q.img.classList.remove('fading'); };
                 prox.onerror = () => { q.img.classList.remove('fading'); };
