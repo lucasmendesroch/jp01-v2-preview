@@ -548,12 +548,16 @@
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
+      scrollbar-width: thin;
+      scrollbar-color: var(--jp-amber) transparent;
+      padding-bottom: 1rem;
     }
-    .story-scroll::-webkit-scrollbar { display: none; }
+    .story-scroll::-webkit-scrollbar { height: 6px; }
+    .story-scroll::-webkit-scrollbar-track { background: transparent; }
+    .story-scroll::-webkit-scrollbar-thumb { background: var(--jp-amber); border-radius: 3px; }
 
     .story-card {
-      flex: 0 0 min(380px, 80vw);
+      flex: 0 0 min(330px, 80vw);
       scroll-snap-align: start;
       border: 1px solid rgba(232,160,32,.08);
       padding: 2.5rem;
@@ -1079,6 +1083,7 @@
     }
     .adventures-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 4rem;
+      max-width: 1240px;
     }
     .adv-card {
       border: 1px solid rgba(232,160,32,.08); background: var(--jp-dark-mid);
@@ -1089,7 +1094,7 @@
       content: ''; position: absolute; top: 0; left: 0; width: 40px; height: 2px;
       background: var(--jp-amber); z-index: 2;
     }
-    .adv-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .adv-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: center 35%; display: block; }
     .adv-body { padding: 1.6rem; display: flex; flex-direction: column; flex: 1; }
     .adv-meta {
       font-family: 'Share Tech Mono', monospace; font-size: .55rem; letter-spacing: 3px;
@@ -1130,7 +1135,7 @@
     }
     .step-text { font-family: 'Rajdhani', sans-serif; font-size: .9rem; line-height: 1.8; opacity: .85; }
 
-    .faq { margin-top: 4rem; max-width: 820px; }
+    .faq { margin-top: 4rem; max-width: 1100px; }
     .faq details { border-bottom: 1px solid rgba(232,160,32,.12); }
     .faq details:first-of-type { border-top: 1px solid rgba(232,160,32,.12); }
     .faq summary {
@@ -1195,6 +1200,9 @@
     }
     .jp-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    @media (max-width: 1150px) {
+      .adventures-grid { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 900px) {
       .adventures-grid, .steps-grid { grid-template-columns: 1fr; }
     }
