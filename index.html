@@ -1184,10 +1184,18 @@
     }
     .nedry-close:hover { background: var(--jp-amber); color: var(--jp-black); }
     .barbasol {
-      position: absolute; right: 1rem; bottom: .7rem; width: 22px; height: 34px;
-      border: 1px solid rgba(232,160,32,.35); border-radius: 4px 4px 3px 3px;
-      background: linear-gradient(180deg, #d8d8d0 0 22%, #2a4d8f 22% 55%, #d8d8d0 55% 100%);
-      cursor: pointer; opacity: .55; padding: 0;
+      position: absolute; right: 1rem; bottom: .7rem; width: 30px; height: 50px;
+      border: 1px solid rgba(20,20,20,.45); border-radius: 5px 5px 3px 3px;
+      background:
+        repeating-linear-gradient(135deg, #c8102e 0 5px, #f4f1e8 5px 9px, #1d4e9e 9px 14px, #f4f1e8 14px 18px) bottom / 100% 34% no-repeat,
+        linear-gradient(180deg, #e9e6da 0 16%, #b9b4a4 16% 19%, #f7f4ec 19% 100%);
+      box-shadow: inset -5px 0 7px rgba(0,0,0,.22), inset 4px 0 6px rgba(255,255,255,.65);
+      cursor: pointer; opacity: .8; padding: 0; overflow: hidden;
+    }
+    .barbasol span {
+      position: absolute; left: 50%; top: 46%; transform: translate(-50%,-50%) rotate(-90deg);
+      font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 700;
+      font-size: .58rem; letter-spacing: .02em; color: #1d4e9e; white-space: nowrap;
     }
     .barbasol:hover { opacity: 1; }
     .dossier-file { position: relative; }
@@ -1374,7 +1382,7 @@
         <span class="t-amber">STATUS: OPERATIONAL</span>
         <span>CLEARED FOR PARK DEPLOYMENT</span>
       </div>
-      <button class="barbasol" id="barbasol" type="button" aria-label="Lata de creme de barbear esquecida no dossiê" title="?"></button>
+      <button class="barbasol" id="barbasol" type="button" aria-label="Lata de creme de barbear esquecida no dossiê" title="?"><span>Barbasol</span></button>
     </div>
   </section>
 
