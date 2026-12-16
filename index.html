@@ -1135,6 +1135,10 @@
     }
     .step-text { font-family: 'Rajdhani', sans-serif; font-size: .9rem; line-height: 1.8; opacity: .85; }
 
+    .event-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 1.4rem; max-width: 900px; }
+    .event-photos img { width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; display: block; }
+    @media (max-width: 700px) { .event-photos { grid-template-columns: repeat(2, 1fr); } }
+
     .faq { margin-top: 4rem; max-width: 1100px; }
     .faq details { border-bottom: 1px solid rgba(232,160,32,.12); }
     .faq details:first-of-type { border-top: 1px solid rgba(232,160,32,.12); }
@@ -1464,6 +1468,27 @@
     <div class="events-list">
       <div class="event-item reveal">
         <div class="event-date-col">
+          <div class="event-year">2026</div>
+        </div>
+        <div class="event-line-col">
+          <div class="event-dot"></div>
+          <div class="event-connector"></div>
+        </div>
+        <div class="event-content">
+          <div class="event-type">EXPEDIÇÃO · ABRIL</div>
+          <div class="event-title">Jeep Nature Expedições</div>
+          <div class="event-desc">Trilha, poeira e família junto — e o JP01 sorteado com o número 1 da expedição. Predestinado. Até um Duck Duck Jeep apareceu no painel, do lado do pato do Nedry.</div>
+          <div class="event-photos">
+            <img src="images/jeep-nature-trilha.webp" alt="JP01 na trilha do Jeep Nature 2026" width="591" height="1280" loading="lazy" decoding="async">
+            <img src="images/jeep-nature-familia.webp" alt="Família dentro do JP01 no Jeep Nature 2026" width="960" height="1280" loading="lazy" decoding="async">
+            <img src="images/jeep-nature-volante.webp" alt="Matheus no volante do JP01" width="591" height="1280" loading="lazy" decoding="async">
+            <img src="images/jeep-nature-duck.webp" alt="Duck Duck Jeep no painel, ao lado do pato do Nedry" width="899" height="1600" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+
+      <div class="event-item reveal">
+        <div class="event-date-col">
           <div class="event-year">2024</div>
         </div>
         <div class="event-line-col">
@@ -1488,7 +1513,7 @@
         <div class="event-content">
           <div class="event-type">ENCONTRO</div>
           <div class="event-title">Encontro de Jeeps</div>
-          <div class="event-desc">Entre dezenas de jipes, um se destacava. A réplica cinematográfica que roubou a cena. Não e um Jeep qualquer.</div>
+          <div class="event-desc">Entre dezenas de jipes, um se destacava. A réplica cinematográfica que roubou a cena. Não é um Jeep qualquer.</div>
         </div>
       </div>
 
@@ -1955,6 +1980,13 @@
         { src: 'images/img_20240401_190946_111.webp',                                                        badge: 'ABRIL · 2024' },
         { src: 'images/img_20240630_190000_524.webp',                                                        badge: 'JUNHO · 2024' },
         { src: 'images/jeep-wrangler-4.0-sport-4x4-teto-lona-6i-12v-gasolina-2p-automatico-wmimagem10415971527.webp', badge: 'PRÉ-TRANSFORMAÇÃO' },
+        { src: 'images/jeep-nature-trilha.webp',                                                                 badge: 'JEEP NATURE · 2026' },
+        { src: 'images/jeep-nature-familia.webp',                                                                badge: 'JEEP NATURE · 2026' },
+        { src: 'images/jeep-nature-volante.webp',                                                                badge: 'JEEP NATURE · 2026' },
+        { src: 'images/jeep-nature-selfie.webp',                                                                 badge: 'JEEP NATURE · 2026' },
+        { src: 'images/jeep-nature-duck.webp',                                                                   badge: 'DUCK DUCK JEEP' },
+        { src: 'images/jeep-nature-evento.webp',                                                                 badge: 'JEEP NATURE · 2026' },
+        { src: 'images/jeep-nature-numero1.webp',                                                                badge: 'Nº 1 · PREDESTINADO' },
       ];
 
       // Shuffle array (Fisher-Yates)
